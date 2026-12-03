@@ -1,12 +1,12 @@
 # worker-shortener
 
-a tiny url shortener that runs on the cloudflare edge — workers + kv, no server, no database.
+a tiny url shortener that runs on the cloudflare edge: workers + kv, no server, no database.
 
 ## routes
 | method | path | what |
 |---|---|---|
 | `GET` | `/:slug` | redirects (302) and counts the click |
-| `GET` | `/:slug+` | json stats — target, clicks, created, last click |
+| `GET` | `/:slug+` | json stats: target, clicks, created, last click |
 | `POST` | `/api/links` | create `{ "url": "...", "slug": "optional" }` |
 | `DELETE` | `/api/links/:slug` | remove a link |
 

@@ -1,11 +1,3 @@
-/**
- * worker-shortener
- *   GET  /            tiny landing page
- *   GET  /:slug       302 → target, counts the click
- *   GET  /:slug+      stats for a link (json)
- *   POST /api/links   { url, slug? }  (needs x-admin-key)
- *   DELETE /api/links/:slug          (needs x-admin-key)
- */
 const SLUG = /^[a-z0-9-]{2,32}$/i;
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data, null, 2), {
@@ -48,7 +40,7 @@ export default {
     const authed = req.headers.get("x-admin-key") === env.ADMIN_KEY && !!env.ADMIN_KEY;
 
     if (pathname === "/") {
-      return new Response("<pre>worker-shortener — POST /api/links to make one</pre>", {
+      return new Response("<pre>worker-shortener - POST /api/links to make one</pre>", {
         headers: { "content-type": "text/html" },
       });
     }
@@ -73,7 +65,6 @@ export default {
 
     if (stats) return json({ slug, ...link });
 
-    // count the click without slowing the redirect down
     ctx.waitUntil(env.LINKS.put(slug, JSON.stringify({ ...link, clicks: link.clicks + 1, last: Date.now() })));
     return Response.redirect(link.url, 302);
   },
