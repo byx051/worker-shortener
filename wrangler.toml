@@ -1,0 +1,10 @@
+name = "worker-shortener"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "LINKS"
+id = "<your-kv-namespace-id>"
+
+[vars]
+# set ADMIN_KEY as a secret: npx wrangler secret put ADMIN_KEY

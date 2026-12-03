@@ -1,0 +1,12 @@
+{
+  "name": "worker-shortener",
+  "version": "1.0.0",
+  "private": true,
+  "description": "tiny url shortener + click counter on cloudflare workers & kv",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^3.90.0" },
+  "license": "MIT"
+}
